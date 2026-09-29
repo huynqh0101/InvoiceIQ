@@ -1,0 +1,30 @@
+{
+  "architecture-design": {
+    "repo": "replit/agent-skills",
+    "path": "skills/architecture-design",
+    "commit": "669f943ba52f303be5f3ceda5470ca9da12b444b",
+    "license": "MIT",
+    "sha256": "2411b0c93d59b14aef18291514a1c3b28abd732c905b0e17ce8958c7af88748d"
+  },
+  "fastapi": {
+    "repo": "fastapi/fastapi",
+    "path": "fastapi/.agents/skills/fastapi",
+    "commit": "a9b888c8782b3b55113fabda9f56534857a81a05",
+    "license": "MIT",
+    "sha256": "5701863b4f468a486fcd275ab39728c3a921037ed98941a987c94a0d300825dd"
+  },
+  "supabase-postgres-best-practices": {
+    "repo": "supabase/agent-skills",
+    "path": "skills/supabase-postgres-best-practices",
+    "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+    "license": "MIT",
+    "sha256": "64bde9e08b5e8ea53912e159f0041c9fb2af644f78ad75a3dddc8db56b63faf1"
+  },
+  "security-threat-model": {
+    "repo": "openai/skills",
+    "path": "skills/.curated/security-threat-model",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "license": "Apache-2.0",
+    "sha256": "15f10244f53ac207f33a33ae6a6440854a911b56fab6d8d883e81206546d8f0e"
+  }
+}
