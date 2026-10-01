@@ -1,0 +1,30 @@
+[project]
+name = "invoiceiq"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32",
+    "psycopg[binary]>=3.2,<4",
+    "alembic>=1.16,<2",
+    "pypdf>=7.4.2",
+    "reportlab>=5.2.0",
+    "httpx>=0.29.0",
+    "python-multipart>=0.0.37",
+    "langgraph>=1,<2",
+    "mcp>=1.15,<2",
+    "langfuse>=3,<5",
+    "pypdfium2>=5.16.1",
+    "pillow>=13.0.0",
+    "defusedxml>=0.7.1",
+    "pgvector>=0.5.1",
+]
+
+[dependency-groups]
+browser = [
+    "playwright>=1.66.1",
+]
+dev = ["pytest", "httpx2", "ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
