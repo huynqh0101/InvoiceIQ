@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: invoiceiq
+      POSTGRES_PASSWORD: local_demo
+      POSTGRES_DB: invoiceiq
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - invoice_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoiceiq -d invoiceiq"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  invoice_data:
