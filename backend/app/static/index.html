@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#132e31" />
+    <title>InvoiceIQ · Đối soát hóa đơn</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <symbol id="mark" viewBox="0 0 36 36">
+        <rect width="36" height="36" rx="10" fill="#b8f398" />
+        <path d="M10 8h11l5 5v15H10z" fill="#173d3c" />
+        <path
+          d="M21 8v6h5M14 20l3 3 6-6"
+          fill="none"
+          stroke="#b8f398"
+          stroke-width="2.2"
+        />
+      </symbol>
+    </svg>
+    <section id="login">
+      <div class="intro">
+        <div class="brand">
+          <svg><use href="#mark" /></svg>InvoiceIQ
+        </div>
+        <div class="pitch">
+          <div class="kicker">Đối soát hóa đơn đầu vào</div>
+          <h1>Từ chênh lệch<br />đến <span>bằng chứng.</span></h1>
+          <p>
+            So sánh hóa đơn với đơn mua hàng và phiếu nhập kho. Mở từng nguồn để
+            kiểm tra trước khi trình duyệt.
+          </p>
+          <svg viewBox="0 0 510 228" class="illustration" aria-hidden="true">
+            <g stroke="#80cbb9" stroke-dasharray="4 4" fill="none">
+              <path
+                d="M18 75H495M18 149H495M41 18V210M452 18V210"
+                opacity=".35"
+              />
+              <path d="M43 148h60q25 0 25-25V76h220q26 0 26 24v50h75" />
+            </g>
+            <g transform="rotate(-9 259 125)">
+              <rect
+                x="113"
+                y="34"
+                width="237"
+                height="141"
+                rx="11"
+                fill="#20716b"
+                stroke="#5ba19b"
+              />
+              <rect
+                x="133"
+                y="55"
+                width="70"
+                height="7"
+                rx="3"
+                fill="#7fc6bb"
+              />
+            </g>
+            <rect
+              x="154"
+              y="43"
+              width="238"
+              height="150"
+              rx="11"
+              fill="#f8faf1"
+            />
+            <text
+              x="174"
+              y="75"
+              fill="#123b39"
+              font-size="16"
+              font-weight="700"
+            >
+              INV-125
+            </text>
+            <g stroke="#d8e6dd" stroke-width="6" stroke-linecap="round">
+              <path d="M176 97h183M176 117h62M176 137h45M176 163h82" />
+            </g>
+            <text x="315" y="123" font-weight="700" fill="#123b39">1.000</text>
+            <path d="M174 148H370" stroke="#bdcdc6" />
+            <rect
+              x="40"
+              y="109"
+              width="103"
+              height="42"
+              rx="9"
+              fill="#214d4d"
+              stroke="#76bdb2"
+            />
+            <text x="56" y="135" fill="#fff" font-size="15">PO-1024</text>
+            <rect
+              x="325"
+              y="145"
+              width="132"
+              height="43"
+              rx="10"
+              fill="#b8f398"
+            />
+            <path
+              d="M341 166l5 5 9-11"
+              fill="none"
+              stroke="#103c33"
+              stroke-width="3"
+            />
+            <text
+              x="366"
+              y="172"
+              font-size="15"
+              fill="#103c33"
+              font-weight="700"
+            >
+              Đã khớp
+            </text>
+          </svg>
+        </div>
+        <small>Dữ liệu mô phỏng · Không thực hiện thanh toán</small>
+      </div>
+      <div class="session">
+        <form id="signin">
+          <h2>Đăng nhập</h2>
+          <p>Chọn vai trò để điền tài khoản demo.</p>
+          <div class="roles">
+            <button type="button" data-role="accountant" aria-pressed="true">
+              Kế toán
+            </button>
+            <button type="button" data-role="reviewer" aria-pressed="false">
+              Người duyệt
+            </button>
+          </div>
+          <label
+            >Tài khoản<input
+              name="username"
+              value="accountant"
+              autocomplete="username"
+              required
+          /></label>
+          <label
+            >Mật khẩu<input
+              name="password"
+              type="password"
+              value="demo-accountant"
+              autocomplete="current-password"
+              required
+          /></label>
+          <button class="primary">
+            Mở hồ sơ <span aria-hidden="true">→</span>
+          </button>
+          <p class="error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+    <section id="workspace" hidden>
+      <header>
+        <div class="brand">
+          <svg><use href="#mark" /></svg>InvoiceIQ
+        </div>
+        <span class="demo">Dữ liệu mô phỏng</span>
+        <span id="user"></span>
+        <button id="logout">Đăng xuất</button>
+      </header>
+      <div class="layout">
+        <aside>
+          <div class="row">
+            <h2>Hồ sơ <span id="count"></span></h2>
+            <button id="refresh">Làm mới</button>
+          </div>
+          <div id="imports">
+            <button id="upload" class="primary">＋ Tải hóa đơn PDF</button>
+            <input type="file" id="file" accept=".pdf,application/pdf" hidden />
+            <button id="sample">Dùng hóa đơn mẫu</button>
+          </div>
+          <input
+            type="search"
+            id="search"
+            placeholder="Tìm số hóa đơn, mã PO…"
+            aria-label="Tìm hồ sơ"
+          />
+          <nav id="list" aria-label="Danh sách hồ sơ"></nav>
+        </aside>
+        <main></main>
+      </div>
+    </section>
+    <dialog id="decision">
+      <form>
+        <h2></h2>
+        <p></p>
+        <label>Lý do<textarea required maxlength="500"></textarea></label>
+        <div class="actions">
+          <button type="button" id="cancel">Hủy</button
+          ><button class="primary">Xác nhận</button>
+        </div>
+      </form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
